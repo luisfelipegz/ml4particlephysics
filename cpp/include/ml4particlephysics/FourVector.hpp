@@ -77,6 +77,11 @@ struct FourVector {
 
     return 0.5*(std::log(energy + pz) - std::log(energy - pz));
   }
+
+  // Calculate the Minkowski dot product with another four-vector.
+    double dot(const FourVector& other) const {
+        return energy * other.energy - px * other.px - py * other.py - pz * other.pz;
+    }
 };
 
 } // namespace ml4particlephysics

@@ -129,5 +129,19 @@ int main(){
   }
   assert(rapidity_exception_thrown);
 
+  // Test the Minkowski dot product.
+  ml4particlephysics::FourVector dot_p{10.0, 3.0, 4.0, 0.0};
+  ml4particlephysics::FourVector dot_q{8.0, 1.0, 2.0, 3.0};
+
+  // Expected: 10*8 - 3*1 - 4*2 - 0*3 = 69.
+  assert(dot_p.dot(dot_q) == 69.0);
+
+  // The Minkowski dot product is symmetric.
+  assert(dot_p.dot(dot_q) == dot_q.dot(dot_p));
+
+  // The dot product of a four-vector with itself is its mass squared.
+  assert(dot_p.dot(dot_p) == dot_p.mass_squared());
+  assert(dot_q.dot(dot_q) == dot_q.mass_squared());
+
   return 0;
 }

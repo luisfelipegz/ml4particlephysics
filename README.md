@@ -29,6 +29,7 @@ The project is in its early development stage.
 - Rapidity calculation, including infinite and invalid cases.
 - Invariant mass squared calculation.
 - Invariant mass calculation with spacelike vector handling.
+- Minkowski dot product between four-vectors.
 - C++ physics tests for kinematic calculations and exceptions.
 
 ### Planned
