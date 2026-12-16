@@ -30,6 +30,7 @@ The project is in its early development stage.
 - Invariant mass squared calculation.
 - Invariant mass calculation with spacelike vector handling.
 - Minkowski dot product between four-vectors.
+- Four-vector addition using operator overloading.
 - C++ physics tests for kinematic calculations and exceptions.
 
 ### Planned

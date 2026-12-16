@@ -143,5 +143,36 @@ int main(){
   assert(dot_p.dot(dot_p) == dot_p.mass_squared());
   assert(dot_q.dot(dot_q) == dot_q.mass_squared());
 
+  // Test four-vector addition.
+  ml4particlephysics::FourVector add_p{10.0, 3.0, 4.0, 0.0};
+  ml4particlephysics::FourVector add_q{8.0, 1.0, 2.0, 3.0};
+
+  // Add the four-vectors.
+  auto sum = add_p + add_q;
+
+  // Verify the resulting components.
+  assert(sum.energy == 18.0);
+  assert(sum.px == 4.0);
+  assert(sum.py == 6.0);
+  assert(sum.pz == 3.0);
+
+  // Verify that addition is commutative.
+  auto reverse_sum = add_q + add_p;
+  assert(reverse_sum.energy == sum.energy);
+  assert(reverse_sum.px == sum.px);
+  assert(reverse_sum.py == sum.py);
+  assert(reverse_sum.pz == sum.pz);
+
+  // Verify that the original vectors remain unchanged.
+  assert(add_p.energy == 10.0);
+  assert(add_p.px == 3.0);
+  assert(add_p.py == 4.0);
+  assert(add_p.pz == 0.0);
+
+  assert(add_q.energy == 8.0);
+  assert(add_q.px == 1.0);
+  assert(add_q.py == 2.0);
+  assert(add_q.pz == 3.0);
+
   return 0;
 }
