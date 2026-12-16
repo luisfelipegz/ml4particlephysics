@@ -92,6 +92,12 @@ struct FourVector {
   FourVector operator-(const FourVector & other) const {
     return {energy-other.energy, px-other.px, py-other.py, pz-other.pz};
   }
+
+  // Multiply a four-vector by a scalar.
+  FourVector operator*(double scalar) const {
+    return {energy * scalar, px * scalar, py * scalar, pz * scalar};
+  }
+
 };
 
 } // namespace ml4particlephysics

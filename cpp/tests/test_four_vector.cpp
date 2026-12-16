@@ -168,7 +168,6 @@ int main(){
   assert(add_p.px == 3.0);
   assert(add_p.py == 4.0);
   assert(add_p.pz == 0.0);
-
   assert(add_q.energy == 8.0);
   assert(add_q.px == 1.0);
   assert(add_q.py == 2.0);
@@ -189,7 +188,6 @@ int main(){
 
   // Verify that reversing the order reverses the signs.
   auto reverse_difference = sub_q - sub_p;
-
   assert(reverse_difference.energy == -2.0);
   assert(reverse_difference.px == -2.0);
   assert(reverse_difference.py == -2.0);
@@ -197,7 +195,6 @@ int main(){
 
   // Verify that subtracting a vector from itself gives zero.
   auto zero = sub_p - sub_p;
-
   assert(zero.energy == 0.0);
   assert(zero.px == 0.0);
   assert(zero.py == 0.0);
@@ -208,11 +205,43 @@ int main(){
   assert(sub_p.px == 3.0);
   assert(sub_p.py == 4.0);
   assert(sub_p.pz == 0.0);
-
   assert(sub_q.energy == 8.0);
   assert(sub_q.px == 1.0);
   assert(sub_q.py == 2.0);
   assert(sub_q.pz == 3.0);
+
+  // Test scalar multiplication.
+  ml4particlephysics::FourVector scalar_p{10.0, 3.0, 4.0, 0.0};
+
+  // Multiply by a positive scalar.
+  auto doubled = scalar_p * 2.0;
+  assert(doubled.energy == 20.0);
+  assert(doubled.px == 6.0);
+  assert(doubled.py == 8.0);
+  assert(doubled.pz == 0.0);
+
+  // Multiply by a negative scalar.
+  auto negated = scalar_p * -1.0;
+  assert(negated.energy == -10.0);
+  assert(negated.px == -3.0);
+  assert(negated.py == -4.0);
+  assert(negated.pz == 0.0);
+
+  // Multiply by zero.
+  auto zero_scaled = scalar_p * 0.0;
+  assert(zero_scaled.energy == 0.0);
+  assert(zero_scaled.px == 0.0);
+  assert(zero_scaled.py == 0.0);
+  assert(zero_scaled.pz == 0.0);
+
+  // Verify that invariant mass squared scales quadratically.
+  assert(doubled.mass_squared() == 4.0 * scalar_p.mass_squared());
+
+  // Verify that the original vector remains unchanged.
+  assert(scalar_p.energy == 10.0);
+  assert(scalar_p.px == 3.0);
+  assert(scalar_p.py == 4.0);
+  assert(scalar_p.pz == 0.0);
 
   return 0;
 }
