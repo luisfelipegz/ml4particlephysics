@@ -174,5 +174,45 @@ int main(){
   assert(add_q.py == 2.0);
   assert(add_q.pz == 3.0);
 
+  // Test four-vector subtraction.
+  ml4particlephysics::FourVector sub_p{10.0, 3.0, 4.0, 0.0};
+  ml4particlephysics::FourVector sub_q{8.0, 1.0, 2.0, 3.0};
+
+  // Subtract the four-vectors.
+  auto difference = sub_p - sub_q;
+
+  // Verify the resulting components.
+  assert(difference.energy == 2.0);
+  assert(difference.px == 2.0);
+  assert(difference.py == 2.0);
+  assert(difference.pz == -3.0);
+
+  // Verify that reversing the order reverses the signs.
+  auto reverse_difference = sub_q - sub_p;
+
+  assert(reverse_difference.energy == -2.0);
+  assert(reverse_difference.px == -2.0);
+  assert(reverse_difference.py == -2.0);
+  assert(reverse_difference.pz == 3.0);
+
+  // Verify that subtracting a vector from itself gives zero.
+  auto zero = sub_p - sub_p;
+
+  assert(zero.energy == 0.0);
+  assert(zero.px == 0.0);
+  assert(zero.py == 0.0);
+  assert(zero.pz == 0.0);
+
+  // Verify that the original vectors remain unchanged.
+  assert(sub_p.energy == 10.0);
+  assert(sub_p.px == 3.0);
+  assert(sub_p.py == 4.0);
+  assert(sub_p.pz == 0.0);
+
+  assert(sub_q.energy == 8.0);
+  assert(sub_q.px == 1.0);
+  assert(sub_q.py == 2.0);
+  assert(sub_q.pz == 3.0);
+
   return 0;
 }

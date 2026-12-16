@@ -87,6 +87,11 @@ struct FourVector {
   FourVector operator+(const FourVector & other) const {
     return {energy+other.energy, px+other.px, py+other.py, pz+other.pz};
   }
+  
+  // Add two four-vectors
+  FourVector operator-(const FourVector & other) const {
+    return {energy-other.energy, px-other.px, py-other.py, pz-other.pz};
+  }
 };
 
 } // namespace ml4particlephysics
