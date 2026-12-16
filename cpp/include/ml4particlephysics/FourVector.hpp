@@ -58,7 +58,7 @@ struct FourVector {
       double infinity = std::numeric_limits<double>::infinity();
       return pz > 0.0 ? infinity : -infinity;
     }
-    
+
     return std::asinh(pz / transverse);
   }
 
@@ -96,6 +96,15 @@ struct FourVector {
   // Multiply a four-vector by a scalar.
   FourVector operator*(double scalar) const {
     return {energy * scalar, px * scalar, py * scalar, pz * scalar};
+  }
+
+  // Divide a four-vector by a nonzero scalar.
+  FourVector operator/(double scalar) const {
+    if (scalar == 0.0) {
+      throw std::domain_error("Cannot divide a four-vector by zero.");
+    }
+
+    return {energy / scalar, px / scalar, py / scalar, pz / scalar};
   }
 
 };

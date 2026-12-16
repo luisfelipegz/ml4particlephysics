@@ -32,6 +32,7 @@ The project is in its early development stage.
 - Minkowski dot product between four-vectors.
 - Four-vector addition and substraction using operator overloading.
 - Four-vector scalar multiplication from both sides (`p * a` and `a * p`).
+- Four-vector scalar division (`p / a`), with division-by-zero handling.
 - C++ physics tests for kinematic calculations and exceptions.
 
 ### Planned

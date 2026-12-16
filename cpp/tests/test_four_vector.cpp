@@ -280,5 +280,45 @@ int main(){
   assert(left_p.py == 4.0);
   assert(left_p.pz == 0.0);
 
+  // Test scalar division.
+  ml4particlephysics::FourVector div_p{10.0, 3.0, 4.0, 0.0};
+
+  // Divide by a positive scalar.
+  auto half = div_p / 2.0;
+  assert(half.energy == 5.0);
+  assert(half.px == 1.5);
+  assert(half.py == 2.0);
+  assert(half.pz == 0.0);
+
+  // Divide by a negative scalar.
+  auto negative_half = div_p / -2.0;
+  assert(negative_half.energy == -5.0);
+  assert(negative_half.px == -1.5);
+  assert(negative_half.py == -2.0);
+  assert(negative_half.pz == 0.0);
+
+  // Verify that multiplication reverses division.
+  auto recovered = half * 2.0;
+  assert(recovered.energy == div_p.energy);
+  assert(recovered.px == div_p.px);
+  assert(recovered.py == div_p.py);
+  assert(recovered.pz == div_p.pz);
+
+  // Division by zero should throw a domain error.
+  bool division_exception_thrown = false;
+  try {
+    div_p / 0.0;
+  }
+  catch (const std::domain_error&) {
+    division_exception_thrown = true;
+  }
+  assert(division_exception_thrown);
+
+  // Verify that the original four-vector remains unchanged.
+  assert(div_p.energy == 10.0);
+  assert(div_p.px == 3.0);
+  assert(div_p.py == 4.0);
+  assert(div_p.pz == 0.0);
+
   return 0;
 }
