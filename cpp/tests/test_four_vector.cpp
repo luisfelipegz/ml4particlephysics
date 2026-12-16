@@ -96,5 +96,38 @@ int main(){
   }
   assert(eta_exception_thrown);
 
+  // Test rapidity
+  const double rapidity_tolerance = 1e-12;
+  
+  // Positive rapidity: E=10, pz=5
+  ml4particlephysics::FourVector y_positive{10.0, 3.0, 4.0, 5.0};
+  double expected_y = 0.5 * std::log(3.0);
+  assert(std::abs(y_positive.rapidity()-expected_y)< rapidity_tolerance);
+
+  // Negative rapidity: reverse the z-momentum.
+  ml4particlephysics::FourVector y_negative{10.0, 3.0, 4.0, -5.0};
+  assert(std::abs(y_negative.rapidity()+expected_y)< rapidity_tolerance);
+
+  // Zero rapidity: pz=0.
+  ml4particlephysics::FourVector y_zero{10.0, 3.0, 4.0, 0.0};
+  assert(y_zero.rapidity() == 0.0);
+
+  // Infinite rapidity: E = |pz|
+  ml4particlephysics::FourVector y_forward{10.0, 0.0, 0.0, 10.0};
+  ml4particlephysics::FourVector y_backward{10.0, 0.0, 0.0, -10.0};
+  assert(std::isinf(y_forward.rapidity()) && y_forward.rapidity()>0.0);
+  assert(std::isinf(y_backward.rapidity()) && y_backward.rapidity()<0.0);
+
+  // Invalid rapidity: |pz| > E.
+  ml4particlephysics::FourVector y_invalid{4.0, 0.0, 0.0, 5.0};
+  bool rapidity_exception_thrown = false;
+  try{
+    y_invalid.rapidity();
+  }
+  catch (const std::domain_error&){
+    rapidity_exception_thrown = true;
+  }
+  assert(rapidity_exception_thrown);
+
   return 0;
 }

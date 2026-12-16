@@ -61,6 +61,22 @@ struct FourVector {
     
     return std::asinh(pz / transverse);
   }
+
+  // Calculate the rapidity
+  double rapidity() const {
+    // Require positive energy and a valid longitudinal component
+    if (energy <= 0.0 || std::abs(pz) > energy){
+      throw std::domain_error("Rapidity is undefined for these energy and pz values.");
+    }
+
+    // Handle particles moving at the speed of light along z
+    if (std::abs(pz) == energy){
+      double infinity = std::numeric_limits<double>::infinity();
+      return pz > 0.0 ? infinity : -infinity;
+    }
+
+    return 0.5*(std::log(energy + pz) - std::log(energy - pz));
+  }
 };
 
 } // namespace ml4particlephysics

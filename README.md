@@ -26,6 +26,7 @@ The project is in its early development stage.
 - Transverse momentum calculation.
 - Azimuthal angle calculation.
 - Pseudorapidity calculation, including special cases.
+- Rapidity calculation, including infinite and invalid cases.
 - Invariant mass squared calculation.
 - Invariant mass calculation with spacelike vector handling.
 - C++ physics tests for kinematic calculations and exceptions.
