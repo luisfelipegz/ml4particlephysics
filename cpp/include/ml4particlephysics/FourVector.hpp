@@ -147,6 +147,48 @@ struct FourVector {
     return *this;
   }
 
+  // Apply an active Lorentz boost along the x-axis.
+  FourVector boost_x(double beta) const {
+    return boost(beta, 0.0, 0.0);
+  }
+  
+  // Apply an active Lorentz boost along the y-axis.
+  FourVector boost_y(double beta) const {
+    return boost(0.0, beta, 0.0);
+  }
+  
+  // Apply an active Lorentz boost along the z-axis.
+  FourVector boost_z(double beta) const {
+    return boost(0.0, 0.0, beta);
+  }
+  
+  // Apply an active Lorentz boost in an arbitrary direction.
+  FourVector boost(double beta_x, double beta_y, double beta_z) const {
+    const double beta_squared = beta_x * beta_x + beta_y * beta_y + beta_z * beta_z;
+
+    // Require a finite, physically valid boost velocity.
+    if (!std::isfinite(beta_squared) || beta_squared >= 1.0) {
+      throw std::domain_error("Boost velocity must satisfy |beta| < 1.");
+    }
+
+    // A zero boost leaves the four-vector unchanged.
+    if (beta_squared == 0.0) {
+      return *this;
+    }
+
+    const double gamma = 1.0 / std::sqrt(1.0 - beta_squared);
+
+    // Euclidean dot product between boost velocity and momentum.
+    const double beta_dot_p = beta_x * px + beta_y * py + beta_z * pz;
+
+    // Numerically stable form of (gamma - 1) / beta_squared.
+    const double factor = gamma * gamma / (gamma + 1.0);
+
+    const double coefficient = factor * beta_dot_p + gamma * energy;
+
+    return {gamma * (energy + beta_dot_p), px + coefficient * beta_x, py + coefficient * beta_y, pz + coefficient * beta_z};
+  }
+
 };
 
 // Multiply a scalar by a four-vector.

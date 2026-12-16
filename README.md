@@ -35,6 +35,8 @@ The project is in its early development stage.
 - Four-vector scalar division (`p / a`), with division-by-zero handling.
 - Compound arithmetic operators (`+=`, `-=`, `*=`, `/=`).
 - Division-by-zero exception handling for compound scalar division.
+- Lorentz boosts along the x, y, and z axes.
+- General three-dimensional Lorentz boosts with invariant mass conservation, inverse transformations, and velocity validation tests.
 - C++ physics tests for kinematic calculations and exceptions.
 
 ### Planned

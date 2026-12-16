@@ -415,5 +415,85 @@ int main(){
   assert(compound_p.py == 0.0);
   assert(compound_p.pz == 0.0);
 
+  // Test Lorentz boosts.
+  const double boost_tolerance = 1e-10;
+
+  // Particle initially at rest with mass 10 GeV.
+  ml4particlephysics::FourVector boost_rest{10.0, 0.0, 0.0, 0.0};
+
+  // Boost along the x-axis with beta = 0.6.
+  auto boosted_x = boost_rest.boost_x(0.6);
+  assert(std::abs(boosted_x.energy - 12.5) < boost_tolerance);
+  assert(std::abs(boosted_x.px - 7.5) < boost_tolerance);
+  assert(boosted_x.py == 0.0);
+  assert(boosted_x.pz == 0.0);
+
+  // Boost along the y-axis.
+  auto boosted_y = boost_rest.boost_y(0.6);
+  assert(std::abs(boosted_y.energy - 12.5) < boost_tolerance);
+  assert(boosted_y.px == 0.0);
+  assert(std::abs(boosted_y.py - 7.5) < boost_tolerance);
+  assert(boosted_y.pz == 0.0);
+
+  // Boost along the z-axis.
+  auto boosted_z = boost_rest.boost_z(0.6);
+  assert(std::abs(boosted_z.energy - 12.5) < boost_tolerance);
+  assert(boosted_z.px == 0.0);
+  assert(boosted_z.py == 0.0);
+  assert(std::abs(boosted_z.pz - 7.5) < boost_tolerance);
+
+  // Verify invariant mass conservation.
+  assert(std::abs(boosted_x.mass_squared() - 100.0) < boost_tolerance);
+  assert(std::abs(boosted_y.mass_squared() - 100.0) < boost_tolerance);
+  assert(std::abs(boosted_z.mass_squared() - 100.0) < boost_tolerance);
+
+  // Test a general boost with beta = (0.3, 0.4, 0).
+  auto boosted_general = boost_rest.boost(0.3, 0.4, 0.0);
+  const double expected_energy = 10.0 / std::sqrt(0.75);
+  assert(std::abs(boosted_general.energy - expected_energy) < boost_tolerance);
+  assert(std::abs(boosted_general.px - 0.3 * expected_energy) < boost_tolerance);
+  assert(std::abs(boosted_general.py - 0.4 * expected_energy) < boost_tolerance);
+  assert(boosted_general.pz == 0.0);
+
+  // Verify invariant mass conservation for the general boost.
+  assert(std::abs(boosted_general.mass_squared() - 100.0) < boost_tolerance);
+
+  // Test the inverse Lorentz transformation.
+  ml4particlephysics::FourVector boost_original{10.0, 3.0, 4.0, 5.0};
+  auto boost_forward = boost_original.boost(0.2, -0.3, 0.4);
+  auto boost_recovered = boost_forward.boost(-0.2, 0.3, -0.4);
+  assert(std::abs(boost_recovered.energy - boost_original.energy) < boost_tolerance);
+  assert(std::abs(boost_recovered.px - boost_original.px) < boost_tolerance);
+  assert(std::abs(boost_recovered.py - boost_original.py) < boost_tolerance);
+  assert(std::abs(boost_recovered.pz - boost_original.pz) < boost_tolerance);
+
+  // Verify axis-specific and general boosts agree.
+  auto x_difference = boost_original.boost_x(0.2) - boost_original.boost(0.2, 0.0, 0.0);
+  auto y_difference = boost_original.boost_y(0.2) - boost_original.boost(0.0, 0.2, 0.0);
+  auto z_difference = boost_original.boost_z(0.2) - boost_original.boost(0.0, 0.0, 0.2);
+  assert(std::abs(x_difference.energy) < boost_tolerance);
+  assert(x_difference.momentum() < boost_tolerance);
+  assert(std::abs(y_difference.energy) < boost_tolerance);
+  assert(y_difference.momentum() < boost_tolerance);
+  assert(std::abs(z_difference.energy) < boost_tolerance);
+  assert(z_difference.momentum() < boost_tolerance);
+
+  // A zero boost should leave the four-vector unchanged.
+  auto boost_identity = boost_original.boost(0.0, 0.0, 0.0);
+  assert(boost_identity.energy == boost_original.energy);
+  assert(boost_identity.px == boost_original.px);
+  assert(boost_identity.py == boost_original.py);
+  assert(boost_identity.pz == boost_original.pz);
+
+  // An invalid boost velocity should throw a domain error.
+  bool boost_exception_thrown = false;
+  try {
+      boost_original.boost(0.8, 0.8, 0.0);
+  }
+  catch (const std::domain_error&) {
+      boost_exception_thrown = true;
+  }
+  assert(boost_exception_thrown);
+
   return 0;
 }
