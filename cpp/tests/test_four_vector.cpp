@@ -320,5 +320,100 @@ int main(){
   assert(div_p.py == 4.0);
   assert(div_p.pz == 0.0);
 
+  // Test compound addition.
+  ml4particlephysics::FourVector accum_p{10.0, 3.0, 4.0, 0.0};
+  ml4particlephysics::FourVector accum_q{8.0, 1.0, 2.0, 3.0};
+
+  // Add q to p in place.
+  accum_p += accum_q;
+
+  // Verify that p was modified correctly.
+  assert(accum_p.energy == 18.0);
+  assert(accum_p.px == 4.0);
+  assert(accum_p.py == 6.0);
+  assert(accum_p.pz == 3.0);
+
+  // Verify that q remains unchanged.
+  assert(accum_q.energy == 8.0);
+  assert(accum_q.px == 1.0);
+  assert(accum_q.py == 2.0);
+  assert(accum_q.pz == 3.0);
+
+  // Verify that += returns a reference to the modified object.
+  ml4particlephysics::FourVector& result = (accum_p += accum_q);
+
+  assert(&result == &accum_p);
+
+  // Verify that the second addition was performed.
+  assert(accum_p.energy == 26.0);
+  assert(accum_p.px == 5.0);
+  assert(accum_p.py == 8.0);
+  assert(accum_p.pz == 6.0);
+
+  // Test compound subtraction.
+  ml4particlephysics::FourVector compound_p{10.0, 3.0, 4.0, 0.0};
+  ml4particlephysics::FourVector compound_q{8.0, 1.0, 2.0, 3.0};
+
+  auto& subtraction_result = (compound_p -= compound_q);
+  assert(compound_p.energy == 2.0);
+  assert(compound_p.px == 2.0);
+  assert(compound_p.py == 2.0);
+  assert(compound_p.pz == -3.0);
+
+  // Verify that -= returns a reference to the original object.
+  assert(&subtraction_result == &compound_p);
+
+  // Verify that the other vector remains unchanged.
+  assert(compound_q.energy == 8.0);
+  assert(compound_q.px == 1.0);
+  assert(compound_q.py == 2.0);
+  assert(compound_q.pz == 3.0);
+
+  // Test compound scalar multiplication.
+  auto& multiplication_result = (compound_p *= 2.0);
+  assert(compound_p.energy == 4.0);
+  assert(compound_p.px == 4.0);
+  assert(compound_p.py == 4.0);
+  assert(compound_p.pz == -6.0);
+  assert(&multiplication_result == &compound_p);
+
+  // Test compound multiplication by a negative scalar.
+  compound_p *= -1.0;
+  assert(compound_p.energy == -4.0);
+  assert(compound_p.px == -4.0);
+  assert(compound_p.py == -4.0);
+  assert(compound_p.pz == 6.0);
+
+  // Test compound scalar division.
+  auto& division_result = (compound_p /= -2.0);
+  assert(compound_p.energy == 2.0);
+  assert(compound_p.px == 2.0);
+  assert(compound_p.py == 2.0);
+  assert(compound_p.pz == -3.0);
+  assert(&division_result == &compound_p);
+
+  // Verify division by zero throws an exception.
+  bool compound_division_exception = false;
+  try {
+      compound_p /= 0.0;
+  }
+  catch (const std::domain_error&) {
+      compound_division_exception = true;
+  }
+  assert(compound_division_exception);
+
+  // Verify that division by zero did not modify the vector.
+  assert(compound_p.energy == 2.0);
+  assert(compound_p.px == 2.0);
+  assert(compound_p.py == 2.0);
+  assert(compound_p.pz == -3.0);
+
+  // Test multiplication by zero.
+  compound_p *= 0.0;
+  assert(compound_p.energy == 0.0);
+  assert(compound_p.px == 0.0);
+  assert(compound_p.py == 0.0);
+  assert(compound_p.pz == 0.0);
+
   return 0;
 }

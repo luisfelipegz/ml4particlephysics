@@ -87,15 +87,42 @@ struct FourVector {
   FourVector operator+(const FourVector & other) const {
     return {energy+other.energy, px+other.px, py+other.py, pz+other.pz};
   }
+
+  // Add another four-vector to this one.
+  FourVector& operator+=(const FourVector& other) {
+    energy += other.energy;
+    px += other.px;
+    py += other.py;
+    pz += other.pz;
+    return *this;
+  }
   
-  // Add two four-vectors
+  // Subtract two four-vectors
   FourVector operator-(const FourVector & other) const {
     return {energy-other.energy, px-other.px, py-other.py, pz-other.pz};
   }
 
+  // Subtract another four-vector from this one.
+  FourVector& operator-=(const FourVector& other) {
+    energy -= other.energy;
+    px -= other.px;
+    py -= other.py;
+    pz -= other.pz;
+    return *this;
+  }  
+
   // Multiply a four-vector by a scalar.
   FourVector operator*(double scalar) const {
     return {energy * scalar, px * scalar, py * scalar, pz * scalar};
+  }
+
+  // Multiply this four-vector by a scalar.
+  FourVector& operator*=(double scalar) {
+    energy *= scalar;
+    px *= scalar;
+    py *= scalar;
+    pz *= scalar;
+    return *this;
   }
 
   // Divide a four-vector by a nonzero scalar.
@@ -105,6 +132,19 @@ struct FourVector {
     }
 
     return {energy / scalar, px / scalar, py / scalar, pz / scalar};
+  }
+
+  // Divide this four-vector by a nonzero scalar.
+  FourVector& operator/=(double scalar) {
+    if (scalar == 0.0) {
+      throw std::domain_error("Cannot divide a four-vector by zero.");
+    }
+
+    energy /= scalar;
+    px /= scalar;
+    py /= scalar;
+    pz /= scalar;
+    return *this;
   }
 
 };
