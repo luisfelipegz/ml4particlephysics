@@ -31,7 +31,7 @@ The project is in its early development stage.
 - Invariant mass calculation with spacelike vector handling.
 - Minkowski dot product between four-vectors.
 - Four-vector addition and substraction using operator overloading.
-- Four-vector scalar multiplication.
+- Four-vector scalar multiplication from both sides (`p * a` and `a * p`).
 - C++ physics tests for kinematic calculations and exceptions.
 
 ### Planned

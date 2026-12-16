@@ -243,5 +243,42 @@ int main(){
   assert(scalar_p.py == 4.0);
   assert(scalar_p.pz == 0.0);
 
+  // Test left-hand scalar multiplication.
+  ml4particlephysics::FourVector left_p{10.0, 3.0, 4.0, 0.0};
+
+  // Multiply with the scalar on the left.
+  auto left_doubled = 2.0 * left_p;
+  assert(left_doubled.energy == 20.0);
+  assert(left_doubled.px == 6.0);
+  assert(left_doubled.py == 8.0);
+  assert(left_doubled.pz == 0.0);
+
+  // Verify both multiplication orders produce identical results.
+  auto right_doubled = left_p * 2.0;
+  assert(left_doubled.energy == right_doubled.energy);
+  assert(left_doubled.px == right_doubled.px);
+  assert(left_doubled.py == right_doubled.py);
+  assert(left_doubled.pz == right_doubled.pz);
+
+  // Test a negative scalar.
+  auto left_negated = -1.0 * left_p;
+  assert(left_negated.energy == -10.0);
+  assert(left_negated.px == -3.0);
+  assert(left_negated.py == -4.0);
+  assert(left_negated.pz == 0.0);
+
+  // Test multiplication by zero.
+  auto left_zero = 0.0 * left_p;
+  assert(left_zero.energy == 0.0);
+  assert(left_zero.px == 0.0);
+  assert(left_zero.py == 0.0);
+  assert(left_zero.pz == 0.0);
+
+  // Verify the original vector remains unchanged.
+  assert(left_p.energy == 10.0);
+  assert(left_p.px == 3.0);
+  assert(left_p.py == 4.0);
+  assert(left_p.pz == 0.0);
+
   return 0;
 }

@@ -100,4 +100,9 @@ struct FourVector {
 
 };
 
+// Multiply a scalar by a four-vector.
+inline FourVector operator*(double scalar, const FourVector& vector) {
+  return vector * scalar;
+}
+
 } // namespace ml4particlephysics
